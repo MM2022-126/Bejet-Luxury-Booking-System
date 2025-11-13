@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Secure Checkout — BeJet</title>
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="payment.css" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="main-header">
+    <div class="logo">
+      <a href="index.html" class="site-title">BeJet</a>
+    </div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="buy.html" class="primary-btn nav-link-btn">Buy now</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="theme-toggle"><span id="themeEmoji">🌙</span></button>
+      <button class="menu-toggle-btn"><span>&#9776;</span></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="checkout">
+
+      <!-- Payment Form -->
+      <section class="checkout-card plan-card">
+        <div id="success" class="success-banner" style="display:none;">
+          🎉 Payment successful! A confirmation has been sent to your email.
+        </div>
+
+        <h2>Payment Details</h2>
+        <form id="paymentForm" autocomplete="off" novalidate>
+
+          <!-- Plan summary -->
+          <div class="field">
+            <label>Selected Plan</label>
+            <div id="selectedPlan" style="margin-top:0.3rem; font-weight:700; color: var(--color-secondary);">
+              Pro — $699 / month
+            </div>
+          </div>
+
+          <!-- Card number -->
+          <div class="field">
+            <label for="cardNumber">Card Number</label>
+            <input id="cardNumber" type="tel" placeholder="1234 5678 9012 3456" autocomplete="cc-number" />
+            <div class="helper">Card Type: <span id="cardBrand">Unknown</span></div>
+          </div>
+
+          <div class="row">
+            <div class="field small">
+              <label for="cardName">Name on Card</label>
+              <input id="cardName" type="text" placeholder="Full Name" autocomplete="cc-name" />
+            </div>
+            <div class="field small">
+              <label for="expiry">Expiry (MM/YY)</label>
+              <input id="expiry" type="tel" placeholder="MM/YY" autocomplete="cc-exp" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field small-2">
+              <label for="cvc">CVC / CVV</label>
+              <input id="cvc" type="tel" placeholder="123" autocomplete="cc-csc" />
+            </div>
+            <div class="field">
+              <label for="email">Receipt Email</label>
+              <input id="email" type="email" placeholder="you@company.com" autocomplete="email" />
+            </div>
+          </div>
+
+          <div id="formError" class="error" style="display:none;"></div>
+
+          <div class="actions">
+            <button type="button" class="btn primary-btn" id="payBtn">Pay Securely</button>
+            <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
+          </div>
+
+          <p class="note">Demo checkout UI. Integrate a real PCI-compliant payment gateway (Stripe, Braintree) to process payments.</p>
+        </form>
+      </section>
+
+      <!-- Card Preview  -->
+      <aside class="preview plan-card">
+        <div class="card-preview" id="cardPreview">
+          <div class="chip"></div>
+          <div class="card-brand" id="brandTop">VISA</div>
+          <div class="card-number" id="previewNumber">•••• •••• •••• ••••</div>
+          <div class="card-meta">
+            <div>
+              <small>Card Holder</small>
+              <div id="previewName">FULL NAME</div>
+            </div>
+            <div>
+              <small>Expires</small>
+              <div id="previewExpiry">MM/YY</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary">
+          <div class="summary-row"><div>Plan</div><div id="summaryPlan">Pro</div></div>
+          <div class="summary-row"><div>Price</div><div id="summaryPrice">$699</div></div>
+          <div class="summary-row"><div>Taxes & Fees</div><div id="summaryFees">$0</div></div>
+          <div class="summary-row summary-total-row">
+            <div>Total</div>
+            <div id="summaryTotal">$699</div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div style="text-align:center; color:rgba(255,255,255,0.6);">
+      © 2024 BeJet — Secure Payments
+    </div>
+  </footer>
+
+  <!----------------------------- Chat Bot------------------------------>
+
+<!-- Chatbot Floating Button & Window -->
+<div id="chatbot" class="chatbot">
+  <div class="chat-header">
+    <span>💬 Chat Support</span>
+    <button id="chatClose" aria-label="Close Chat">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Ask me anything..." />
+    <button id="chatSend">Send</button>
+  </div>
+</div>
+
+<!-- Floating chat button -->
+<button id="chatToggle" class="chat-toggle">💬</button>
+
+
+
+
+
+<!-------------------------------------------------------------------------------->
+
+  <!-- JS -->
+  <script src="payment.js"></script>
+  <script src="script.js"></script>
+  <script src="chatbot.js"></script>
+
+</body>
+</html>

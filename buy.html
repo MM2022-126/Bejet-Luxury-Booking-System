@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Buy — BeJet Subscription Plans</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root { --accent: var(--color-secondary, #c8a15a); }
+
+    .plans-hero {
+      margin: 2rem;
+      padding: 3.2rem 2rem;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(15,28,46,0.92), rgba(8,12,20,0.85));
+      color: white;
+      text-align: center;
+      box-shadow: 0 18px 60px rgba(2,6,23,0.45);
+    }
+    .plans-hero h1 { font-size: clamp(1.6rem, 3.2vw, 2.6rem); margin-bottom: .6rem; font-weight:900; letter-spacing: -0.6px; }
+    .plans-hero p { color: rgba(255,255,255,0.85); margin-bottom: .6rem; }
+
+    .plans-grid {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    .plan-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.04);
+      border-radius: 14px;
+      padding: 1.6rem;
+      box-shadow: 0 12px 40px rgba(2,6,23,0.45);
+      transform: translateY(0);
+      transition: transform 360ms var(--transition, ease), box-shadow 360ms var(--transition, ease), border-color 360ms;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /*  ribbon  */
+    .plan-card.best::before {
+      content: "MOST POPULAR";
+      position: absolute;
+      top: 12px;
+      right: -46px;
+      transform: rotate(30deg);
+      background: linear-gradient(90deg, var(--accent), #f4d88b);
+      color: #08121a;
+      padding: 6px 70px;
+      font-weight: 800;
+      font-size: 0.72rem;
+      box-shadow: 0 8px 24px rgba(2,6,23,0.4);
+    }
+
+    .plan-card:hover {
+      transform: translateY(-12px);
+      border-color: rgba(255,255,255,0.12);
+      box-shadow: 0 28px 80px rgba(2,6,23,0.6);
+    }
+
+    .plan-title {
+      display:flex;
+      align-items:center;
+      gap: .6rem;
+      font-weight:900;
+      color: var(--color-secondary);
+      letter-spacing: .6px;
+      margin-bottom: .6rem;
+      font-size: 1.05rem;
+    }
+
+    .plan-desc { color: var(--muted); margin-bottom: .6rem; font-size: .95rem; }
+
+    .plan-price {
+      font-size: 2.4rem;
+      font-weight:900;
+      color: var(--color-secondary);
+      margin: .4rem 0 0.6rem;
+    }
+    .plan-billing { font-size: .95rem; color: rgba(255,255,255,0.8); }
+
+    .plan-features {
+      margin: 1rem 0;
+      padding: 0;
+      list-style: none;
+      color: rgba(255,255,255,0.92);
+    }
+    .plan-features li {
+      padding: .45rem 0;
+      display:flex;
+      gap:.6rem;
+      align-items:flex-start;
+    }
+    .plan-features li i {
+      color: var(--color-secondary);
+      min-width: 20px;
+      margin-top: 3px;
+    }
+
+    .plan-cta {
+      margin-top: .8rem;
+      display:flex;
+      gap:.6rem;
+      align-items:center;
+      justify-content:center;
+    }
+    .plan-cta .btn {
+      padding: .65rem 1.2rem;
+      border-radius: 10px;
+      font-weight:800;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      border: none;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /*  footnotes */
+    .plan-note { font-size: .85rem; color: var(--muted); margin-top:.6rem; text-align:center; }
+
+    /* responsive  */
+    @media (max-width: 640px) {
+      .plans-hero { padding: 2rem 1rem; border-radius: 10px; margin: 1rem; }
+      .plan-price { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV bar -->
+  <header class="main-header">
+      <div class="logo">
+          <a href="index.html" class="site-title">BeJet</a>
+      </div>
+
+      <nav class="main-nav">
+          <ul>
+              <li><a href="index.html" class="nav-link">Home</a></li>
+              <li><a href="services.html" class="nav-link">Services</a></li>
+              <li><a href="contact.html" class="nav-link">Contact</a></li>
+              <li><a href="plans.html" class="primary-btn nav-link-btn">Buy now</a></li>
+          </ul>
+      </nav>
+
+      <div class="header-actions">
+          <button id="themeToggle" aria-label="Toggle theme" class="theme-toggle" title="Toggle dark / light mode">
+              <span id="themeEmoji">🌙</span>
+          </button>
+
+          <button class="menu-toggle-btn" aria-label="Toggle navigation menu">
+              <span>&#9776;</span>
+          </button>
+      </div>
+  </header>
+
+  <section class="plans-hero">
+    <h1>Choose a BeJet Plan</h1>
+    <p>Flexible plans for occasional flyers, business travelers and enterprise-level clients. Start with a monthly plan or save with yearly billing.</p>
+    <p style="margin-top:8px; color: rgba(255,255,255,0.8); font-weight:600;">All plans include priority handling and 24/7 concierge support.</p>
+  </section>
+
+  <!-- PLANS GRID -->
+  <section class="plans-grid" aria-label="Subscription plans">
+
+    <!-- Lite -->
+    <article class="plan-card" aria-labelledby="plan-lite">
+      <div class="plan-title">
+        <span>✦</span>
+        <span id="plan-lite">Lite</span>
+      </div>
+      <div class="plan-desc">Perfect for occasional flyers and one-off charters.</div>
+
+      <div class="plan-price">$49 <span class="plan-billing">/ flight</span></div>
+
+      <ul class="plan-features">
+        <li><i class="fa-solid fa-check"></i> On-demand charter booking</li>
+        <li><i class="fa-solid fa-check"></i> Chauffeur transfer (optional)</li>
+        <li><i class="fa-solid fa-check"></i> Basic in-flight catering</li>
+      </ul>
+
+      <div class="plan-cta">
+        <button class="btn primary-btn" data-plan="Lite" data-price="49">Buy Now</button>
+        <button class="btn btn-ghost" data-plan="Lite" data-price="49">Details</button>
+      </div>
+
+      <div class="plan-note">No commitment — pay per flight.</div>
+    </article>
+
+    <!-- Pro  -->
+    <article class="plan-card best" aria-labelledby="plan-pro">
+      <div class="plan-title">
+        <span>✦✦</span>
+        <span id="plan-pro">Pro</span>
+      </div>
+      <div class="plan-desc">Ideal for frequent business travelers — monthly plan with perks.</div>
+
+      <div class="plan-price">$699 <span class="plan-billing">/ month</span></div>
+
+      <ul class="plan-features">
+        <li><i class="fa-solid fa-check"></i> Up to 6 flights / month</li>
+        <li><i class="fa-solid fa-check"></i> Priority scheduling & lounge access</li>
+        <li><i class="fa-solid fa-check"></i> Premium in-flight catering & Wi-Fi</li>
+        <li><i class="fa-solid fa-check"></i> Dedicated account manager</li>
+      </ul>
+
+      <div class="plan-cta">
+        <button class="btn primary-btn" data-plan="Pro" data-price="699">Buy Now</button>
+        <button class="btn btn-ghost" data-plan="Pro" data-price="699">Request Quote</button>
+      </div>
+
+      <div class="plan-note">Save ~15% when billed annually.</div>
+    </article>
+
+    <!-- Enterprise -->
+    <article class="plan-card" aria-labelledby="plan-enterprise">
+      <div class="plan-title">
+        <span>✦✦✦</span>
+        <span id="plan-enterprise">Enterprise</span>
+      </div>
+      <div class="plan-desc">Custom plans for corporations and managed travel programs.</div>
+
+      <div class="plan-price">Custom <span class="plan-billing">&nbsp;</span></div>
+
+      <ul class="plan-features">
+        <li><i class="fa-solid fa-check"></i> Tailored flight blocks & volume pricing</li>
+        <li><i class="fa-solid fa-check"></i> SLA-backed response times</li>
+        <li><i class="fa-solid fa-check"></i> Company dashboard & reporting</li>
+        <li><i class="fa-solid fa-check"></i> Global ops & concierge</li>
+      </ul>
+
+      <div class="plan-cta">
+        <a class="primary-btn btn" href="contact.html" role="button" style="text-decoration:none; display:inline-block; text-align:center; padding:.6rem 1.1rem;" aria-label="Contact for enterprise">Contact Sales</a>
+        <button class="btn btn-ghost" data-plan="Enterprise" data-price="custom">Details</button>
+      </div>
+
+      <div class="plan-note">Contracts, SLAs and site-specific options available.</div>
+    </article>
+
+  </section>
+
+  <!-- FOOTER  -->
+  <footer class="main-footer">
+      <div class="foooter">
+          <div class="info-box">
+              <h2 class="title">ABOUT US</h2>
+              <p class="details">Experience seamless private aviation designed around your schedule. Our fleet and crew deliver a level of comfort, discretion, and efficiency trusted by executives and travelers worldwide. Every flight is tailored to give you complete control and peace of mind.</p>
+          </div>
+          <div class="info-box">
+              <h2 class="title">OUR OFFER</h2>
+              <ul class="details">
+                  <li>On-demand private jet charters with flexible departure times</li>
+                  <li>Tailored in-flight services curated to your preferences</li>
+                  <li>Access to premium lounges and priority ground handling</li>
+                  <li>Global routes with fast clearance and minimal waiting time</li>
+              </ul>
+          </div>
+          <div class="info-box">
+              <h2 class="title">OUR ADRESS</h2>
+              <P class="details">BeJet <br>
+                  Level 13, 2 Elizabeth St, <br>
+                  Melbourne, Victoria 3000 <br>
+                  Australia</P>
+          </div>
+      </div>
+      <div class="bottom-bar">
+          <p>&copy; 2024 BeJet by Group 3. All Rights Reserved.</p>
+          <div class="right-side">
+              <button id="backToTop" class="top-btn">˄</button>
+          </div>
+      </div>
+  </footer>
+
+  <!----------------------------- Chat Bot------------------------------>
+
+<!-- Chatbot Floating Button & Window -->
+<div id="chatbot" class="chatbot">
+  <div class="chat-header">
+    <span>💬 Chat Support</span>
+    <button id="chatClose" aria-label="Close Chat">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Ask me anything..." />
+    <button id="chatSend">Send</button>
+  </div>
+</div>
+
+<!-- Floating chat button -->
+<button id="chatToggle" class="chat-toggle">💬</button>
+
+
+
+
+
+<!-------------------------------------------------------------------------------->
+
+  <script src="script.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+</html>
